@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Navigation | Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f9ff;
+      --panel: #ffffff;
+      --text: #1f2a3d;
+      --muted: #58667f;
+      --line: #d7e1f2;
+      --accent: #1368e8;
+      --ok: #0d9c6c;
+      --warm: #f2f8ff;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Manrope, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(19, 104, 232, 0.08), transparent 40%),
+        radial-gradient(circle at 100% 20%, rgba(13, 156, 108, 0.06), transparent 35%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
+
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 20px; font-weight: 600; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(19, 104, 232, 0.08);
+    }
+
+    .val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+    .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .timeline { display: grid; gap: 10px; }
+
+    .step {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warm);
+      border: 1px solid var(--line);
+    }
+
+    .step .phase { font-weight: 800; }
+    .step .months { color: var(--ok); font-weight: 700; font-size: 13px; }
+    .step p { color: var(--muted); margin-top: 6px; }
+
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 10px; }
+
+    ul { margin-left: 18px; display: grid; gap: 7px; color: var(--muted); }
+    a { color: #1758c1; text-decoration: none; }
+
+    .jobs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .jobbox { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+
+    .company-openings {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+      display: grid;
+      gap: 7px;
+      background: var(--warm);
+    }
+
+    .company-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .company-row:hover {
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    .company-row a {
+      color: #1368e8;
+      font-size: 11px;
+      margin-left: 8px;
+      text-decoration: none;
+    }
+
+    .chat {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      background: linear-gradient(135deg, #0b1f3a, #102d52);
+      border-color: rgba(148, 195, 255, 0.35);
+    }
+
+    .chat h2 {
+      color: #eaf3ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bot-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(43, 133, 255, 0.25);
+      border: 1px solid rgba(148, 195, 255, 0.35);
+      color: #d4e8ff;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .history-list {
+      margin-left: 18px;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .chat-log {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 110px;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .chat-line {
+      max-width: 88%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      line-height: 1.45;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .chat-line.user {
+      justify-self: end;
+      background: #1368e8;
+      color: #fff;
+    }
+
+    .chat-line.bot {
+      justify-self: start;
+      background: #edf4ff;
+      color: #2f4566;
+    }
+
+    .chat-meta {
+      font-size: 12px;
+      color: #c8defa;
+    }
+
+    .chat-input { display: flex; gap: 8px; }
+    .chat-input input {
+      flex: 1;
+      border: 1px solid rgba(148, 195, 255, 0.35);
+      border-radius: 10px;
+      padding: 11px;
+      font: inherit;
+      background: #f7fbff;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .jobs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-nav">
+      <a class="nav-btn" href="/">Home</a>
+      <a class="nav-btn" href="/profile">Back to Profile Input</a>
+      <a class="nav-btn" href="/projects">Project Area</a>
+      <a class="nav-btn" href="/final-stage">Final Stage</a>
+    </div>
+    <h1>Career Roadmap Map</h1>
+    <div class="sub" id="sub">Preparing your roadmap...</div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="val" id="quizScore">--</div>
+        <div class="lab">MCQ Score</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="quizLevel">--</div>
+        <div class="lab">Core Level</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="timeline">--</div>
+        <div class="lab">Timeline (Months)</div>
+      </div>
+      <div class="stat">
+        <div class="val" id="readiness">--</div>
+        <div class="lab">Readiness Score</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Roadmap Phases</h2>
+        <div class="timeline" id="timelineList"></div>
+        <h2 style="margin-top:14px">Milestones</h2>
+        <ul id="milestones"></ul>
+      </article>
+
+      <article class="panel">
+        <h2>Company Requirement and Resources</h2>
+        <div><strong>Must-have Skills</strong></div>
+        <ul id="skills"></ul>
+        <div style="margin-top:10px"><strong>Must-have Tools</strong></div>
+        <ul id="tools"></ul>
+        <div style="margin-top:10px"><strong>Learning Sources</strong></div>
+        <ul id="resources"></ul>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top: 14px;">
+      <h2>Live Job Availability</h2>
+      <div class="jobs" id="jobs"></div>
+      <div style="margin-top: 10px; font-weight: 700;">Top Companies with Estimated Openings</div>
+      <div class="company-openings" id="companyOpeningsList"></div>
+      <div style="color: var(--muted); margin-top: 8px; font-size: 13px;">Best-effort realtime estimate from public pages.</div>
+    </section>
+
+    <section class="panel" style="margin-top: 14px;">
+      <h2>Your Previous Sessions</h2>
+      <ul class="history-list" id="historyList">
+        <li>Login or register on profile page to store and view sessions.</li>
+      </ul>
+    </section>
+
+    <section class="panel chat">
+      <h2>AI Career Chat <span class="bot-badge">CareerGPT</span></h2>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-meta" id="chatMeta">Mode: Professional Guidance</div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Ask your next career question..." />
+        <button id="sendBtn">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const profile = JSON.parse(localStorage.getItem('careerProfile') || 'null');
+    const quiz = JSON.parse(localStorage.getItem('quizResult') || 'null');
+
+    if (!profile || !quiz) {
+      window.location.href = '/';
+    }
+
+    document.getElementById('sub').textContent = `${profile.role} at ${profile.company}`;
+    document.getElementById('quizScore').textContent = `${quiz.score}%`;
+    document.getElementById('quizLevel').textContent = quiz.level;
+
+    let roadmapData = null;
+    let prepData = null;
+
+    async function loadRoadmap() {
+      const roadmapResp = await fetch('/roadmap', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: profile.role,
+          company: profile.company,
+          skills: profile.skills,
+          hours: profile.hours,
+          quiz_score: quiz.score,
+          level: quiz.level
+        })
+      });
+      const roadmap = await roadmapResp.json();
+      roadmapData = roadmap;
+
+      document.getElementById('timeline').textContent = roadmap.estimated_timeline_months;
+
+      const tl = document.getElementById('timelineList');
+      roadmap.phases.forEach((p) => {
+        const div = document.createElement('div');
+        div.className = 'step';
+        div.innerHTML = `<div class="phase">${p.phase}</div><div class="months">Months: ${p.months}</div><p>${p.goal}</p>`;
+        tl.appendChild(div);
+      });
+
+      const ms = document.getElementById('milestones');
+      roadmap.milestones.forEach((m) => {
+        const li = document.createElement('li');
+        li.textContent = m;
+        ms.appendChild(li);
+      });
+    }
+
+    async function loadPrep() {
+      const resp = await fetch('/prep/resources', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profile)
+      });
+      const data = await resp.json();
+      prepData = data;
+
+      document.getElementById('readiness').textContent = data.readiness_score;
+      localStorage.setItem('lastReadiness', String(data.readiness_score));
+
+      const sk = document.getElementById('skills');
+      data.must_have_skills.forEach((s) => {
+        const li = document.createElement('li'); li.textContent = s; sk.appendChild(li);
+      });
+
+      const tl = document.getElementById('tools');
+      data.must_have_tools.forEach((t) => {
+        const li = document.createElement('li'); li.textContent = t; tl.appendChild(li);
+      });
+
+      const rs = document.getElementById('resources');
+      data.resources.forEach((r) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="${r.url}" target="_blank" rel="noopener">${r.title}</a> (${r.type})`;
+        rs.appendChild(li);
+      });
+    }
+
+    async function loadJobs() {
+      const resp = await fetch(`/jobs/live?role=${encodeURIComponent(profile.role)}&location=${encodeURIComponent('India')}`);
+      const data = await resp.json();
+      const jobsNode = document.getElementById('jobs');
+      ['linkedin', 'naukri', 'google'].forEach((src) => {
+        const box = document.createElement('div');
+        box.className = 'jobbox';
+        const source = data.sources[src] || {};
+        const count = source.count === null || source.count === undefined ? 'Unavailable' : source.count.toLocaleString();
+        box.innerHTML = `<div style="font-weight:800; text-transform:capitalize;">${src}</div><div style="font-size:1.2rem; margin-top:3px;">${count}</div><div style="color: var(--muted); font-size: 12px;">${source.status || 'unknown'}</div>`;
+        jobsNode.appendChild(box);
+      });
+
+      const listResp = await fetch(`/catalog/companies?role=${encodeURIComponent(profile.role)}&q=&limit=10`);
+      const listData = await listResp.json();
+      const companyList = document.getElementById('companyOpeningsList');
+      companyList.innerHTML = '';
+      (listData.companies || []).forEach((c) => {
+        const row = document.createElement('div');
+        row.className = 'company-row';
+        row.innerHTML = `<span>${c.name}</span><strong>${c.opening_count.toLocaleString()} openings <a href="${c.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${c.links.google}" target="_blank" rel="noopener">Google</a></strong>`;
+        companyList.appendChild(row);
+      });
+    }
+
+    async function saveSessionIfLoggedIn() {
+      const token = localStorage.getItem('authToken');
+      if (!token || !roadmapData || !prepData) return;
+
+      await fetch('/history/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          role: profile.role,
+          company: profile.company,
+          profile,
+          quiz,
+          roadmap: roadmapData,
+          prep: prepData
+        })
+      });
+    }
+
+    async function loadHistory() {
+      const token = localStorage.getItem('authToken');
+      if (!token) return;
+
+      const resp = await fetch('/history/list?limit=5', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!resp.ok) return;
+
+      const data = await resp.json();
+      const list = document.getElementById('historyList');
+      list.innerHTML = '';
+
+      if (!data.sessions || data.sessions.length === 0) {
+        list.innerHTML = '<li>No previous sessions yet.</li>';
+        return;
+      }
+
+      data.sessions.forEach((s) => {
+        const li = document.createElement('li');
+        li.textContent = `${s.created_at} | ${s.role} @ ${s.company} | ${s.quiz_score || '-'}% ${s.quiz_level || ''}`;
+        list.appendChild(li);
+      });
+    }
+
+    const chatLog = document.getElementById('chatLog');
+    const chatHistory = [];
+    function appendChatLine(text, kind) {
+      const line = document.createElement('div');
+      line.className = `chat-line ${kind}`;
+      line.textContent = text;
+      chatLog.appendChild(line);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      chatHistory.push(text);
+      if (chatHistory.length > 12) {
+        chatHistory.shift();
+      }
+    }
+
+    appendChatLine('Ask anything about roadmap, interview prep, skills, projects, or openings.', 'bot');
+
+    async function sendChat() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      if (!message) return;
+      input.value = '';
+
+      appendChatLine(message, 'user');
+
+      const resp = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message,
+          role: profile.role,
+          company: profile.company,
+          quiz_level: quiz.level,
+          roadmap_phase: 'Execution',
+          chat_history: chatHistory
+        })
+      });
+      const data = await resp.json();
+      appendChatLine(data.reply, 'bot');
+      document.getElementById('chatMeta').textContent = `Mode: ${data.provider === 'llm' ? 'Professional LLM' : 'Professional Fallback'}`;
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', sendChat);
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendChat();
+    });
+
+    Promise.all([loadRoadmap(), loadPrep(), loadJobs()]).then(async () => {
+      await saveSessionIfLoggedIn();
+      await loadHistory();
+    }).catch(() => {
+      document.getElementById('sub').textContent = 'Some data failed to load. Please refresh.';
+    });
+  </script>
+</body>
+</html>

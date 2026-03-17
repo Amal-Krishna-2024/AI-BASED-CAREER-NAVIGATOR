@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Navigation | Profile Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg2: #111b33;
+      --panel: rgba(13, 26, 50, 0.75);
+      --text: #e7edf9;
+      --muted: #9bb0d3;
+      --line: rgba(155, 176, 211, 0.2);
+      --accent: #f4b400;
+      --accent2: #42d392;
+      --danger: #ff7a7a;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Manrope, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(66, 211, 146, 0.14), transparent 40%),
+        radial-gradient(circle at 100% 20%, rgba(244, 180, 0, 0.12), transparent 35%),
+        linear-gradient(140deg, var(--bg), var(--bg2));
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+    }
+
+    .intro, .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+      padding: 26px;
+    }
+
+    .kicker {
+      color: var(--accent2);
+      font-size: 12px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(66, 211, 146, 0.12);
+      color: #bcf1db;
+      border: 1px solid rgba(66, 211, 146, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 16px;
+    }
+
+    .subsection {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--line);
+      background: rgba(66, 211, 146, 0.15);
+      color: #e6fff3;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .token-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(12, 20, 40, 0.45);
+    }
+
+    .token {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(66, 211, 146, 0.22);
+      color: #d7ffee;
+      font-size: 12px;
+      border: 1px solid rgba(66, 211, 146, 0.35);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .token b {
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .company-meta {
+      margin-top: 10px;
+      color: #dce9ff;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .company-list {
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(12, 20, 40, 0.4);
+      padding: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      display: grid;
+      gap: 6px;
+    }
+
+    .company-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #dfe9ff;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .company-item:hover {
+      border-color: var(--line);
+      background: rgba(66, 211, 146, 0.08);
+    }
+
+    .company-item .links a {
+      color: #8ecbff;
+      margin-left: 8px;
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(12, 20, 40, 0.7);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus { border-color: var(--accent2); }
+
+    .actions { margin-top: 14px; }
+
+    .actions.inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .auth-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: rgba(8, 14, 29, 0.5);
+    }
+
+    .auth-title {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .auth-status {
+      font-size: 12px;
+      color: #bcf1db;
+      min-height: 16px;
+      margin-top: 8px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #f7d14e);
+      color: #17202f;
+    }
+
+    .err { margin-top: 10px; color: var(--danger); font-size: 13px; min-height: 18px; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <section class="intro">
+      <div class="kicker">Professional Career Intelligence</div>
+      <h1>Build a precise path to your target role.</h1>
+      <p>Enter your profile once. The system will generate role-specific MCQ levels, evaluate your core intelligence score, and produce a practical roadmap to your target company.</p>
+      <div class="chips">
+        <div class="chip">Profile-driven quiz</div>
+        <div class="chip">Roadmap map view</div>
+        <div class="chip">Company prep resources</div>
+        <div class="chip">Live job pulse</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Profile Input</h2>
+      <div class="auth-box">
+        <div class="auth-title">Account (for history tracking)</div>
+        <div class="grid">
+          <div class="field full">
+            <label for="authEmail">Email</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="field full">
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" placeholder="Minimum 6 characters" />
+          </div>
+        </div>
+        <div class="actions inline">
+          <button type="button" id="loginBtn">Login</button>
+          <button type="button" id="registerBtn">Register</button>
+        </div>
+        <div class="auth-status" id="authStatus"></div>
+      </div>
+
+      <form id="profileForm">
+        <div class="grid">
+          <div class="field full">
+            <label for="role">Desired Job Role</label>
+            <input id="role" list="roleList" required placeholder="Search and choose job role" />
+            <datalist id="roleList"></datalist>
+            <div class="hint" id="roleHint"></div>
+          </div>
+          <div class="field full">
+            <label for="company">Target Company</label>
+            <input id="company" list="companyList" required placeholder="Search target company" />
+            <datalist id="companyList"></datalist>
+            <div class="hint" id="companyHint"></div>
+            <div class="company-meta">Select all relevant companies for this role: use the list below and click "Select All".</div>
+            <div class="actions inline" style="margin-top:8px;">
+              <button type="button" id="selectAllCompanies">Select All</button>
+              <button type="button" id="clearCompanies">Clear Selected</button>
+            </div>
+            <div class="company-list" id="companyOpenings"></div>
+            <div class="token-box" id="selectedCompanies"></div>
+          </div>
+          <div class="field">
+            <label for="skills">Current Skill Level (0-100)</label>
+            <input id="skills" type="number" min="0" max="100" value="45" required />
+          </div>
+          <div class="field">
+            <label for="hours">Daily Study Hours</label>
+            <input id="hours" type="number" min="0" max="24" value="3" required />
+          </div>
+          <div class="field">
+            <label for="education">Education</label>
+            <select id="education">
+              <option>High School</option>
+              <option>Diploma</option>
+              <option selected>Bachelor</option>
+              <option>Master</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="experience">Experience (years)</label>
+            <input id="experience" type="number" min="0" max="20" value="0" />
+          </div>
+
+          <div class="field full subsection">
+            <label for="portfolio">Portfolio URL (optional)</label>
+            <input id="portfolio" type="url" placeholder="https://your-portfolio.com" />
+          </div>
+
+          <div class="field full">
+            <label for="languageInput">Languages Known (type and add)</label>
+            <div class="search-row">
+              <input id="languageInput" placeholder="Example: English" />
+              <button type="button" class="mini-btn" id="addLanguageBtn">Add</button>
+            </div>
+            <div class="token-box" id="languageTokens"></div>
+          </div>
+
+          <div class="field full">
+            <label for="skillSearch">Skill Selection (search and add)</label>
+            <div class="search-row">
+              <input id="skillSearch" list="skillList" placeholder="Search skill and click Add" />
+              <button type="button" class="mini-btn" id="addSkillBtn">Add</button>
+            </div>
+            <datalist id="skillList"></datalist>
+            <div class="hint" id="skillHint"></div>
+            <div class="token-box" id="skillTokens"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Continue to Adaptive Quiz</button>
+        </div>
+        <div class="err" id="error"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('profileForm');
+    const errorNode = document.getElementById('error');
+    const authStatus = document.getElementById('authStatus');
+    const roleInput = document.getElementById('role');
+    const companyInput = document.getElementById('company');
+    const roleList = document.getElementById('roleList');
+    const companyList = document.getElementById('companyList');
+    const roleHint = document.getElementById('roleHint');
+    const companyHint = document.getElementById('companyHint');
+    const companyOpenings = document.getElementById('companyOpenings');
+    const selectedCompaniesNode = document.getElementById('selectedCompanies');
+    const skillList = document.getElementById('skillList');
+    const skillHint = document.getElementById('skillHint');
+    const skillTokens = document.getElementById('skillTokens');
+    const languageTokens = document.getElementById('languageTokens');
+
+    const selectedCompanies = new Set();
+    const selectedSkills = new Set();
+    const selectedLanguages = new Set(['English']);
+
+    function setAuthStatus(text) {
+      authStatus.textContent = text;
+    }
+
+    async function authRequest(path) {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+
+      if (!email || !password) {
+        setAuthStatus('Enter email and password first.');
+        return;
+      }
+
+      const resp = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await resp.json();
+      if (!resp.ok) {
+        setAuthStatus(data.detail || 'Authentication failed.');
+        return;
+      }
+
+      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('authEmail', data.email);
+      setAuthStatus(`Signed in as ${data.email}`);
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', () => authRequest('/auth/login'));
+    document.getElementById('registerBtn').addEventListener('click', () => authRequest('/auth/register'));
+
+    const existingEmail = localStorage.getItem('authEmail');
+    if (existingEmail) {
+      setAuthStatus(`Signed in as ${existingEmail}`);
+    }
+
+    async function loadRoles(search = '') {
+      const res = await fetch(`/catalog/roles?q=${encodeURIComponent(search)}&limit=60`);
+      const data = await res.json();
+      roleList.innerHTML = '';
+      (data.roles || []).forEach((r) => {
+        const option = document.createElement('option');
+        option.value = r.name;
+        roleList.appendChild(option);
+      });
+
+      const selected = (data.roles || []).find((r) => r.name.toLowerCase() === roleInput.value.trim().toLowerCase());
+      if (selected) {
+        roleHint.textContent = `Estimated openings: ${selected.opening_count.toLocaleString()}`;
+      } else {
+        roleHint.textContent = `${(data.roles || []).length} roles found. Keep typing to search.`;
+      }
+    }
+
+    async function loadCompanies(search = '') {
+      const role = roleInput.value.trim() || 'Software Engineer';
+      const res = await fetch(`/catalog/companies?role=${encodeURIComponent(role)}&q=${encodeURIComponent(search)}&limit=40`);
+      const data = await res.json();
+      companyList.innerHTML = '';
+      companyOpenings.innerHTML = '';
+
+      (data.companies || []).forEach((c, idx) => {
+        const option = document.createElement('option');
+        option.value = c.name;
+        companyList.appendChild(option);
+
+        if (idx < 8) {
+          const row = document.createElement('div');
+          row.className = 'company-item';
+          row.innerHTML = `<span>${c.name}</span><span>${c.opening_count.toLocaleString()} openings <span class="links"><a href="${c.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${c.links.google}" target="_blank" rel="noopener">Google</a></span></span>`;
+          row.addEventListener('click', () => {
+            companyInput.value = c.name;
+            companyHint.textContent = `Selected ${c.name} with estimated ${c.opening_count.toLocaleString()} openings for ${role}.`;
+            selectedCompanies.add(c.name);
+            renderTokens(selectedCompaniesNode, selectedCompanies, (v) => selectedCompanies.delete(v));
+          });
+          companyOpenings.appendChild(row);
+        }
+      });
+
+      const selected = (data.companies || []).find((c) => c.name.toLowerCase() === companyInput.value.trim().toLowerCase());
+      if (selected) {
+        companyHint.textContent = `Estimated openings for ${role}: ${selected.opening_count.toLocaleString()}`;
+      } else {
+        companyHint.textContent = `${(data.companies || []).length} companies found for ${role}.`;
+      }
+    }
+
+    async function loadSkills(search = '') {
+      const res = await fetch(`/catalog/skills?q=${encodeURIComponent(search)}&limit=80`);
+      const data = await res.json();
+      skillList.innerHTML = '';
+      (data.skills || []).forEach((s) => {
+        const option = document.createElement('option');
+        option.value = s;
+        skillList.appendChild(option);
+      });
+      skillHint.textContent = `${(data.skills || []).length} matching skills available.`;
+    }
+
+    function renderTokens(node, setObj, onRemove) {
+      node.innerHTML = '';
+      if (setObj.size === 0) {
+        node.innerHTML = '<span class="hint">No items selected.</span>';
+        return;
+      }
+      Array.from(setObj).forEach((value) => {
+        const item = document.createElement('span');
+        item.className = 'token';
+        item.innerHTML = `<span>${value}</span><b>&times;</b>`;
+        item.querySelector('b').addEventListener('click', () => {
+          onRemove(value);
+          renderTokens(node, setObj, onRemove);
+        });
+        node.appendChild(item);
+      });
+    }
+
+    roleInput.addEventListener('input', async () => {
+      await loadRoles(roleInput.value.trim());
+      await loadCompanies(companyInput.value.trim());
+    });
+
+    companyInput.addEventListener('input', async () => {
+      await loadCompanies(companyInput.value.trim());
+    });
+
+    document.getElementById('selectAllCompanies').addEventListener('click', async () => {
+      const role = roleInput.value.trim() || 'Software Engineer';
+      const res = await fetch(`/catalog/companies?role=${encodeURIComponent(role)}&q=&limit=40`);
+      const data = await res.json();
+      (data.companies || []).forEach((c) => selectedCompanies.add(c.name));
+      renderTokens(selectedCompaniesNode, selectedCompanies, (v) => selectedCompanies.delete(v));
+      companyHint.textContent = `Selected ${(data.companies || []).length} companies for ${role}.`;
+    });
+
+    document.getElementById('clearCompanies').addEventListener('click', () => {
+      selectedCompanies.clear();
+      renderTokens(selectedCompaniesNode, selectedCompanies, (v) => selectedCompanies.delete(v));
+    });
+
+    document.getElementById('addSkillBtn').addEventListener('click', () => {
+      const val = document.getElementById('skillSearch').value.trim();
+      if (!val) return;
+      selectedSkills.add(val);
+      document.getElementById('skillSearch').value = '';
+      renderTokens(skillTokens, selectedSkills, (v) => selectedSkills.delete(v));
+    });
+
+    document.getElementById('skillSearch').addEventListener('input', async (e) => {
+      await loadSkills(e.target.value.trim());
+    });
+
+    document.getElementById('addLanguageBtn').addEventListener('click', () => {
+      const val = document.getElementById('languageInput').value.trim();
+      if (!val) return;
+      selectedLanguages.add(val);
+      document.getElementById('languageInput').value = '';
+      renderTokens(languageTokens, selectedLanguages, (v) => selectedLanguages.delete(v));
+    });
+
+    loadRoles();
+    loadCompanies();
+    loadSkills();
+    renderTokens(selectedCompaniesNode, selectedCompanies, (v) => selectedCompanies.delete(v));
+    renderTokens(skillTokens, selectedSkills, (v) => selectedSkills.delete(v));
+    renderTokens(languageTokens, selectedLanguages, (v) => selectedLanguages.delete(v));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorNode.textContent = '';
+
+      const data = {
+        role: roleInput.value.trim(),
+        company: companyInput.value.trim(),
+        skills: Number(document.getElementById('skills').value),
+        hours: Number(document.getElementById('hours').value),
+        education: document.getElementById('education').value,
+        experience_years: Number(document.getElementById('experience').value),
+        portfolio_url: document.getElementById('portfolio').value.trim(),
+        languages_known: Array.from(selectedLanguages),
+        selected_skills: Array.from(selectedSkills),
+        selected_companies: Array.from(selectedCompanies)
+      };
+
+      if (!data.role || !data.company) {
+        errorNode.textContent = 'Please enter role and company.';
+        return;
+      }
+
+      if (Number.isNaN(data.skills) || data.skills < 0 || data.skills > 100) {
+        errorNode.textContent = 'Skill level must be between 0 and 100.';
+        return;
+      }
+
+      localStorage.setItem('careerProfile', JSON.stringify(data));
+      window.location.href = '/quiz';
+    });
+  </script>
+</body>
+</html>

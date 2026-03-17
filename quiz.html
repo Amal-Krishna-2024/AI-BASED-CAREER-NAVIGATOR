@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Navigation | Adaptive Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --text: #11213a;
+      --muted: #4d607f;
+      --line: #d5dfef;
+      --panel: #ffffff;
+      --accent: #0f7bff;
+      --accent2: #0ea47a;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Manrope, sans-serif; color: var(--text); background: var(--bg); }
+
+    body {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(15, 123, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 100% 20%, rgba(14, 164, 122, 0.08), transparent 35%),
+        var(--bg);
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 40px; }
+
+    .top-nav { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    .meta { color: var(--muted); font-weight: 600; }
+
+    .level-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .level {
+      padding: 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      text-align: center;
+      font-weight: 700;
+      color: #234;
+    }
+
+    .focus { border-color: var(--accent2); color: #0c7d5d; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .q { font-weight: 700; margin-bottom: 10px; }
+    .options { display: grid; gap: 8px; }
+
+    label.option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: #fff; border: 1px solid var(--line); color: #123; }
+
+    .msg { color: #b42318; margin-top: 8px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-nav">
+      <a class="nav-btn" href="/">Home</a>
+      <a class="nav-btn" href="/profile">Back to Profile</a>
+    </div>
+    <div class="top">
+      <h1>Role-based MCQ Assessment</h1>
+      <div class="meta" id="meta">Loading profile...</div>
+    </div>
+    <div class="level-strip" id="levels"></div>
+    <form id="quizForm"></form>
+    <div class="actions">
+      <button class="ghost" type="button" id="backBtn">Back to Profile</button>
+      <button class="primary" type="button" id="submitBtn">Evaluate and Continue</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </main>
+
+  <script>
+    const profile = JSON.parse(localStorage.getItem('careerProfile') || 'null');
+    const form = document.getElementById('quizForm');
+    const msg = document.getElementById('msg');
+    const levelsNode = document.getElementById('levels');
+
+    if (!profile) {
+      window.location.href = '/';
+    }
+
+    document.getElementById('meta').textContent = `${profile.role} | ${profile.company}`;
+
+    async function initQuiz() {
+      try {
+        const resp = await fetch('/quiz/questions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile)
+        });
+        const data = await resp.json();
+
+        ['foundation', 'intermediate', 'advanced'].forEach((lvl) => {
+          const div = document.createElement('div');
+          div.className = `level ${data.focus_level === lvl ? 'focus' : ''}`;
+          div.textContent = lvl[0].toUpperCase() + lvl.slice(1);
+          levelsNode.appendChild(div);
+        });
+
+        const all = [...data.levels.foundation, ...data.levels.intermediate, ...data.levels.advanced];
+        all.forEach((item, idx) => {
+          const card = document.createElement('section');
+          card.className = 'card';
+          card.innerHTML = `<div class="q">Q${idx + 1}. ${item.q}</div>`;
+          const options = document.createElement('div');
+          options.className = 'options';
+
+          item.options.forEach((option) => {
+            const label = document.createElement('label');
+            label.className = 'option';
+            label.innerHTML = `<input type="radio" name="${item.id}" value="${option}"> <span>${option}</span>`;
+            options.appendChild(label);
+          });
+
+          card.appendChild(options);
+          form.appendChild(card);
+        });
+      } catch (e) {
+        msg.textContent = 'Failed to load quiz. Please refresh.';
+      }
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', async () => {
+      msg.textContent = '';
+      const inputs = form.querySelectorAll('input[type="radio"]:checked');
+      const answers = {};
+      inputs.forEach((i) => answers[i.name] = i.value);
+
+      if (Object.keys(answers).length < 9) {
+        msg.textContent = 'Please answer all questions to continue.';
+        return;
+      }
+
+      try {
+        const resp = await fetch('/quiz/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: profile.role,
+            company: profile.company,
+            skills: profile.skills,
+            answers
+          })
+        });
+
+        const result = await resp.json();
+        localStorage.setItem('quizResult', JSON.stringify(result));
+        window.location.href = '/roadmap';
+      } catch (e) {
+        msg.textContent = 'Quiz evaluation failed. Try again.';
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      window.location.href = '/';
+    });
+
+    initQuiz();
+  </script>
+</body>
+</html>

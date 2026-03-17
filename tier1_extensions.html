@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Navigator | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #262626;
+            --bg-soft: #2a2a2a;
+            --card: rgba(38, 38, 38, 0.85);
+            --card-strong: #1f1f1f;
+            --accent: #FF7F11;
+            --accent-2: #ACBFA4;
+            --accent-3: #E2E8CE;
+            --text: #ACBFA4;
+            --dim: #ACBFA4;
+            --border: rgba(172, 191, 164, 0.15);
+            --border-hover: rgba(172, 191, 164, 0.35);
+            --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 50% 40% at 10% 10%, rgba(255, 127, 17, 0.06), transparent),
+                radial-gradient(ellipse 40% 40% at 90% 20%, rgba(172, 191, 164, 0.06), transparent);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Header / Nav ── */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            background: rgba(255, 127, 17, 0.95);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top-bar-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            gap: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #262626;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .back-link:hover {
+            color: #ACBFA4;
+            background: rgba(172, 191, 164, 0.2);
+        }
+
+        .top-bar h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #262626;
+        }
+
+        .header-tag {
+            background: rgba(172, 191, 164, 0.15);
+            color: #262626;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(172, 191, 164, 0.3);
+            white-space: nowrap;
+        }
+
+        /* ── Layout ── */
+        .page-body {
+            padding: 28px 0 60px;
+        }
+
+        /* ── Results Area ── */
+        .results-area {
+            min-width: 0;
+        }
+
+        .section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-2);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        /* ── Tier Extension Cards ── */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(6px);
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .card .card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon.cyan {
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        .card-icon.orange {
+            background: rgba(249, 115, 22, 0.1);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .card-icon.purple {
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .card-icon.green {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .card-icon.yellow {
+            background: rgba(250, 204, 21, 0.1);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+        }
+
+        .card-icon.pink {
+            background: rgba(244, 114, 182, 0.1);
+            border: 1px solid rgba(244, 114, 182, 0.2);
+        }
+
+        .val {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            font-family: 'Fraunces', serif;
+        }
+
+        .val.positive {
+            color: #34d399;
+        }
+
+        .val.warning {
+            color: #fbbf24;
+        }
+
+        .val.danger {
+            color: #f87171;
+        }
+
+        .lab {
+            font-size: 0.68rem;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+        }
+
+        .pill {
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            color: var(--accent-2);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 500;
+        }
+
+        ul {
+            padding-left: 16px;
+            margin: 8px 0 0;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+        }
+
+        ul li {
+            margin-bottom: 4px;
+        }
+
+        ul li::marker {
+            color: var(--dim);
+        }
+
+        /* ── Voice Controls ── */
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .voice-controls button {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(13, 17, 23, 0.8);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .voice-controls button:hover {
+            border-color: var(--border-hover);
+            background: rgba(34, 211, 238, 0.06);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .animate-delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .animate-delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .top-bar-inner {
+                padding: 0 16px;
+            }
+
+            .tier-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .voice-controls {
+                flex-direction: column;
+            }
+
+            .top-bar h1 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar-inner {
+                height: 52px;
+            }
+        }
+
+        /* ================= Roadmap Timeline ================= */
+        #roadmap-timeline {
+            padding: 20px;
+        }
+
+        .timeline-step {
+            border-left: 3px solid var(--accent);
+            padding: 10px 15px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 12px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-2);
+            border-radius: 50%;
+        }
+
+        .timeline-month {
+            font-weight: bold;
+            color: var(--accent-2);
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <nav class="top-bar">
+        <div class="top-bar-inner">
+            <a class="back-link" href="tier1.html">&larr; Core Analysis</a>
+            <h1>Dashboard</h1>
+            <div class="header-tag">&#127908; Advanced Features</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-body">
+
+            <!-- Results Area -->
+            <main class="results-area">
+                <div class="section-title animate">Extended Intelligence</div>
+
+                <div class="tier-grid">
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon cyan">&#127758;</div>
+                            <div class="lab">State-Specific Job Insights</div>
+                        </div>
+                        <span id="res_state_outlook" class="val">--</span>
+                        <div class="pill-list" id="res_state_roles"></div>
+                        <div class="pill-list" id="res_state_sectors"></div>
+                        <p id="res_state_salary" class="lab" style="margin-top: 10px;">--</p>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon orange">&#128220;</div>
+                            <div class="lab">Govt Exam Eligibility</div>
+                        </div>
+                        <span id="res_govt_summary" class="val">--</span>
+                        <ul id="res_govt_list"></ul>
+                        <ul id="res_govt_steps"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon green">&#128196;</div>
+                            <div class="lab">Resume Readiness</div>
+                        </div>
+                        <span id="res_resume_score" class="val">--</span>
+                        <p id="res_resume_level" class="lab">--</p>
+                        <ul id="res_resume_tips"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon purple">&#127891;</div>
+                            <div class="lab">Internship Readiness</div>
+                        </div>
+                        <span id="res_intern_score" class="val">--</span>
+                        <p id="res_intern_status" class="lab">--</p>
+                        <ul id="res_intern_tips"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon yellow">&#9989;</div>
+                            <div class="lab">Micro-Task Daily Goals</div>
+                        </div>
+                        <ul id="res_micro_tasks"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon pink">&#128188;</div>
+                            <div class="lab">Freelancing Path Builder</div>
+                        </div>
+                        <p class="lab" style="margin-top: 8px;">Starter Services</p>
+                        <ul id="res_freelance_services"></ul>
+                        <p class="lab" style="margin-top: 8px;">Portfolio Ideas</p>
+                        <ul id="res_freelance_portfolio"></ul>
+                        <p class="lab" style="margin-top: 8px;">First Clients</p>
+                        <ul id="res_freelance_clients"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon cyan">&#128106;</div>
+                            <div class="lab">Parent-View Dashboard</div>
+                        </div>
+                        <span id="res_parent_summary" class="val" style="font-size: 0.95rem;">--</span>
+                        <ul id="res_parent_actions"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon green">&#127979;</div>
+                            <div class="lab">Teacher / Counsellor Interface</div>
+                        </div>
+                        <p class="lab" style="margin-top: 8px;">Focus Areas</p>
+                        <ul id="res_teacher_focus"></ul>
+                        <p class="lab" style="margin-top: 8px;">Risk Flags</p>
+                        <ul id="res_teacher_risks"></ul>
+                        <p id="res_teacher_guidance" class="lab" style="margin-top: 10px;">--</p>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon orange">&#127963;</div>
+                            <div class="lab">NGO / Govt Deployment Mode</div>
+                        </div>
+                        <span id="res_ngo_mode" class="val">--</span>
+                        <ul id="res_ngo_resources"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon purple">&#128200;</div>
+                            <div class="lab">Impact Metrics</div>
+                        </div>
+                        <span id="res_impact_employability" class="val">--</span>
+                        <p id="res_impact_time" class="lab" style="margin-top: 6px;">--</p>
+                        <p id="res_impact_community" class="lab">--</p>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon yellow">&#128161;</div>
+                            <div class="lab">Career Diversity Recommendations</div>
+                        </div>
+                        <ul id="res_diversity_list"></ul>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon pink">&#9878;</div>
+                            <div class="lab">Career Comparison</div>
+                        </div>
+                        <span id="res_compare_title" class="val" style="font-size: 1rem;">--</span>
+                        <p id="res_compare_salary" class="lab" style="margin-top: 8px;">--</p>
+                        <p id="res_compare_skills" class="lab">--</p>
+                        <p id="res_compare_growth" class="lab">--</p>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon cyan">&#127908;</div>
+                            <div class="lab">Local Language Voice Assistant</div>
+                        </div>
+                        <p id="voice_output" style="color: var(--dim); font-size: 0.9rem; margin-top: 4px;">--</p>
+                        <div class="voice-controls">
+                            <button id="play_voice">&#9654; Play Guidance</button>
+                            <button id="voice_only_toggle">&#127911; Voice-Only Mode</button>
+                        </div>
+                    </div>
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon cyan">📊</div>
+                            <div class="lab">Skill Progress Heatmap</div>
+                        </div>
+                        <div id="heatmap_container"
+                            style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 15px;">
+                        </div>
+                        <div class="pill-list" id="heatmap_legend" style="margin-top: 12px;">
+                            <span class="pill">Less Active</span>
+                            <span class="pill" style="background: var(--accent-2); color: var(--bg);">More Active</span>
+                        </div>
+                    </div>
+
+                    <!-- AI Mini Projects -->
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon purple">🚀</div>
+                            <div class="lab">AI-Generated Mini Projects</div>
+                        </div>
+                        <div id="res_mini_projects" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                    </div>
+
+                    <!-- What-If Simulator -->
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon green">📈</div>
+                            <div class="lab">Future Skill Projection</div>
+                        </div>
+                        <p class="lab">Projected Growth (6 Months)</p>
+                        <div id="res_simulation"
+                            style="margin-top: 10px; display: flex; align-items: flex-end; gap: 4px; height: 60px;">
+                        </div>
+                    </div>
+
+                    <!-- ================= Roadmap Timeline ================= -->
+                    <div class="card animate animate-delay-1">
+                        <div class="section-title" style="margin-bottom: 16px; margin-top: 0;">Career Roadmap Timeline
+                        </div>
+                        <div id="roadmap-timeline" class="card"
+                            style="padding: 0; background: transparent; border: none; box-shadow: none;">
+                            <div id="timeline-content"></div>
+                        </div>
+                    </div>
+                    <!-- ==================================================== -->
+
+                    <div class="card animate animate-delay-1">
+                        <div class="card-header">
+                            <div class="card-icon orange">😰</div>
+                            <div class="lab">Fear-of-Failure Analyzer</div>
+                        </div>
+                        <span id="res_fear_score" class="val">--</span>
+                        <p id="res_fear_level" class="lab" style="margin-top: 8px;">--</p>
+                        <ul id="res_fear_tips"></ul>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Voice Only Overlay -->
+    <div class="voice-only" id="voice_only">
+        <div class="voice-box">
+            <h2>&#127908; Voice-Only Guidance</h2>
+            <p id="voice_only_text">Run an analysis to generate a voice summary.</p>
+            <button id="voice_only_close">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function setList(elementId, items) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = '';
+            if (!items || items.length === 0) {
+                el.innerHTML = '<li style="color:var(--dim)">No data available</li>';
+                return;
+            }
+            items.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                el.appendChild(li);
+            });
+        }
+
+        function playVoice(text, lang) {
+            if (!('speechSynthesis' in window)) {
+                alert('Voice synthesis not supported in this browser.');
+                return;
+            }
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang || 'en-US';
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        document.getElementById('voice_only_toggle').addEventListener('click', () => {
+            document.getElementById('voice_only').classList.add('active');
+        });
+
+        document.getElementById('voice_only_close').addEventListener('click', () => {
+            document.getElementById('voice_only').classList.remove('active');
+        });
+
+        // Close voice-only on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('voice_only').classList.remove('active');
+            }
+        });
+
+        // Load analysis data from localStorage
+        function loadExtensionData() {
+            const storedData = localStorage.getItem('analysisData');
+            if (!storedData) {
+                console.warn('No analysis data found. Please run analysis on tier1.html first.');
+                return;
+            }
+
+            const data = JSON.parse(storedData);
+
+            // State insights
+            document.getElementById('res_state_outlook').innerText = data.state_insights.outlook;
+            document.getElementById('res_state_salary').innerText = 'Salary Range: ' + data.state_insights.salary_range;
+            setList('res_state_roles', data.state_insights.roles);
+            setList('res_state_sectors', data.state_insights.sectors);
+
+            // Govt exams
+            document.getElementById('res_govt_summary').innerText = data.govt_exam.summary;
+            setList('res_govt_list', data.govt_exam.eligible);
+            setList('res_govt_steps', data.govt_exam.next_steps);
+
+            // Resume
+            document.getElementById('res_resume_score').innerText = data.resume_meter.score + '%';
+            document.getElementById('res_resume_level').innerText = 'Level: ' + data.resume_meter.level;
+            setList('res_resume_tips', data.resume_meter.tips);
+
+            // Internship
+            document.getElementById('res_intern_score').innerText = data.internship_meter.score + '%';
+            const internStatus = document.getElementById('res_intern_status');
+            internStatus.innerText = 'Status: ' + data.internship_meter.status;
+            setList('res_intern_tips', data.internship_meter.tips);
+
+            // Micro tasks
+            setList('res_micro_tasks', data.micro_tasks);
+
+            // Freelancing
+            setList('res_freelance_services', data.freelance_builder.starter_services);
+            setList('res_freelance_portfolio', data.freelance_builder.portfolio_ideas);
+            setList('res_freelance_clients', data.freelance_builder.first_clients);
+
+            // Parent view
+            document.getElementById('res_parent_summary').innerText = data.parent_view.summary;
+            setList('res_parent_actions', data.parent_view.support_actions);
+
+            // Counselor
+            setList('res_teacher_focus', data.counselor_view.focus_areas);
+            setList('res_teacher_risks', data.counselor_view.risk_flags);
+            document.getElementById('res_teacher_guidance').innerText = data.counselor_view.guidance;
+
+            // NGO
+            document.getElementById('res_ngo_mode').innerText = data.ngo_mode.mode;
+            setList('res_ngo_resources', data.ngo_mode.resources);
+
+            // Impact
+            document.getElementById('res_impact_employability').innerText = data.impact.employability_boost + '%';
+            document.getElementById('res_impact_time').innerText = 'Est. time to job: ' + data.impact.time_to_job_months + ' months';
+            document.getElementById('res_impact_community').innerText = 'Community impact: ' + data.impact.community_impact + ' learners';
+
+            // Diversity
+            setList('res_diversity_list', data.diversity);
+
+            // Comparison
+            document.getElementById('res_compare_title').innerText = data.comparison.career_a.name + ' vs ' + data.comparison.career_b.name;
+            document.getElementById('res_compare_salary').innerText = 'Salary: ' + data.comparison.comparison.salary;
+            document.getElementById('res_compare_skills').innerText = 'Skill baseline: ' + data.comparison.comparison.skills_focus;
+            document.getElementById('res_compare_growth').innerText = 'Growth lead: ' + data.comparison.comparison.growth;
+
+            // Voice
+            document.getElementById('voice_output').innerText = data.voice_text;
+            document.getElementById('voice_only_text').innerText = data.voice_text;
+
+            const playButton = document.getElementById('play_voice');
+            playButton.onclick = () => playVoice(data.voice_text, data.voice_lang);
+
+            // Heatmap
+            const heatmapContainer = document.getElementById('heatmap_container');
+            if (heatmapContainer && data.skill_heatmap) {
+                heatmapContainer.innerHTML = '';
+                data.skill_heatmap.forEach(weekRow => {
+                    weekRow.forEach(cell => {
+                        const div = document.createElement('div');
+                        div.style.height = '30px';
+                        div.style.borderRadius = '4px';
+                        div.style.border = '1px solid var(--border)';
+                        div.style.cursor = 'pointer';
+                        const opacity = cell.value / 100;
+                        div.style.backgroundColor = `rgba(34, 211, 238, ${opacity})`;
+                        div.title = `${cell.category} (W${cell.week}): ${cell.value}%`;
+                        heatmapContainer.appendChild(div);
+                    });
+                });
+            }
+
+            // ================= Roadmap Timeline Feature =================
+            const skillLevel = data.current_skills || 50;
+            const studyHours = data.study_hours || 4;
+            generateRoadmap(skillLevel, studyHours);
+
+            // ================= Fear-of-Failure Analyzer =================
+            if (data.fear_analysis) {
+                document.getElementById("res_fear_score").innerText = data.fear_analysis.score + "% Mental Risk";
+                document.getElementById("res_fear_level").innerText = data.fear_analysis.level;
+                setList("res_fear_tips", data.fear_analysis.tips);
+            }
+
+            // ================= Mini Projects =================
+            const projectsContainer = document.getElementById("res_mini_projects");
+            if (data.mini_projects && projectsContainer) {
+                projectsContainer.innerHTML = "";
+                data.mini_projects.forEach(p => {
+                    const div = document.createElement("div");
+                    div.style.background = "rgba(255, 255, 255, 0.05)";
+                    div.style.padding = "10px";
+                    div.style.borderRadius = "8px";
+                    div.style.borderLeft = p.recommended ? "3px solid var(--accent)" : "3px solid transparent";
+                    div.innerHTML = `
+                        <div style="font-weight: 600; font-size: 0.85rem; color: var(--accent-2)">${p.title}</div>
+                        <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 4px;">${p.description}</div>
+                        <div style="font-size: 0.7rem; color: var(--dim); margin-top: 6px;">${p.difficulty}</div>
+                    `;
+                    projectsContainer.appendChild(div);
+                });
+            }
+
+            // ================= Simulation =================
+            const simContainer = document.getElementById("res_simulation");
+            if (data.simulation && simContainer) {
+                simContainer.innerHTML = "";
+                data.simulation.forEach(m => {
+                    const bar = document.createElement("div");
+                    bar.style.flex = "1";
+                    bar.style.background = "var(--accent)";
+                    bar.style.borderRadius = "4px 4px 0 0";
+                    bar.style.height = (m.projected_skill) + "%"; // Scale directly for simplicity, max 100
+                    bar.style.opacity = 0.5 + (m.month / 12);
+                    bar.title = `Month ${m.month}: ${m.projected_skill} Skill`;
+                    simContainer.appendChild(bar);
+                });
+            }
+
+            // ================= NEW BATCH FEATURES =================
+
+            // Company Map
+            const companyBox = document.getElementById("res_company_map");
+            if (data.company_map && companyBox) {
+                companyBox.innerHTML = "";
+                for (const [company, skills] of Object.entries(data.company_map)) {
+                    companyBox.innerHTML += `<div style="margin-bottom:8px;"><span style="color:var(--accent-2); font-weight:600; font-size:0.8rem;">${company}</span><div class="pill-list">${skills.map(s => `<span class="pill" style="font-size:0.65rem;">${s}</span>`).join('')}</div></div>`;
+                }
+            }
+
+            // Mentor
+            if (data.mentor_data) {
+                document.getElementById("res_mentor_tone").innerText = data.mentor_data.tone;
+                document.getElementById("res_mentor_msg").innerText = `"${data.mentor_data.message}"`;
+            }
+
+            // Personality
+            setList("res_personality_roles", data.personality_fit);
+
+            // Regret
+            if (data.regret_analysis) {
+                document.getElementById("res_regret_advice").innerText = data.regret_analysis.advice;
+            }
+
+            // Interest
+            if (data.interest_trend) {
+                document.getElementById("res_interest_trend").innerText = data.interest_trend.trend;
+                document.getElementById("res_interest_alert").innerText = data.interest_trend.alert;
+            }
+
+            // Peer
+            if (data.peer_comparison) {
+                document.getElementById("res_peer_skill").innerText = `Skill: ${data.peer_comparison.skill_percentile}`;
+                document.getElementById("res_peer_msg").innerText = data.peer_comparison.message;
+            }
+
+            // AGI
+            if (data.agi_advisor) {
+                document.getElementById("res_agi_impact").innerText = `Impact: ${data.agi_advisor.agi_impact}`;
+                document.getElementById("res_agi_advice").innerText = data.agi_advisor.advice;
+            }
+
+            // RL Optimizer
+            const rlSteps = document.getElementById("res_rl_steps");
+            if (data.rl_optimizer && rlSteps) {
+                rlSteps.innerHTML = "";
+                data.rl_optimizer.forEach(step => {
+                    rlSteps.innerHTML += `<li style="font-size:0.8rem; color:#cbd5e1;">${step.action} <span style="color:var(--accent); font-size:0.7rem;">(+${step.reward})</span></li>`;
+                });
+            }
+
+            // Interview
+            if (data.interview_prep) {
+                document.getElementById("res_interview_q").innerText = data.interview_prep.question;
+                setList("res_interview_tips", data.interview_prep.tips);
+            }
+
+            // Offline
+            if (data.offline_mode) {
+                document.getElementById("res_offline_info").innerText = `${data.offline_mode.format} • ${data.offline_mode.content_length}`;
+            }
+
+            // Privacy & Eval
+            if (data.federated_privacy) {
+                document.getElementById("res_privacy_status").innerText = data.federated_privacy.privacy_budget;
+            }
+            if (data.eval_metrics) {
+                document.getElementById("res_fairness_metric").innerText = data.eval_metrics.fairness_metric;
+            }
+        }
+
+        // ================= Roadmap Timeline Generation =================
+        function generateRoadmap(skillLevel, studyHours) {
+            const container = document.getElementById("timeline-content");
+            if (!container) {
+                console.error("Timeline container not found");
+                return;
+            }
+            container.innerHTML = "";
+
+            // Ensure valid numbers
+            let skill = parseFloat(skillLevel) || 50;
+            let hours = parseFloat(studyHours) || 4;
+
+            console.log(`Dashboard: Generating roadmap: skill=${skill}, hours=${hours}`);
+
+            let baseMonths = Math.ceil((100 - skill) / (hours * 2));
+            baseMonths = Math.max(3, Math.min(baseMonths, 12));
+
+            console.log(`Dashboard: Calculated baseMonths: ${baseMonths}`);
+
+            const steps = [
+                "Build Core Fundamentals",
+                "Work on 2-3 Real Projects",
+                "Create Resume + Portfolio",
+                "Apply for Internships",
+                "Mock Interviews + Skill Polishing",
+                "Start Job Applications"
+            ];
+
+            for (let i = 0; i < baseMonths && i < steps.length; i++) {
+                const stepDiv = document.createElement("div");
+                stepDiv.className = "timeline-step";
+
+                stepDiv.innerHTML = `
+                    <div class="timeline-month">Month ${i + 1}</div>
+                    <div>${steps[i]}</div>
+                `;
+
+                container.appendChild(stepDiv);
+            }
+
+            console.log(`Dashboard: Roadmap generated with ${baseMonths} months`);
+        }
+
+        // Load data when page loads
+        window.addEventListener('load', loadExtensionData);
+    </script>
+</body>
+
+</html>

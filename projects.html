@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Navigation | Project Area</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --panel: #ffffff;
+      --text: #1f2a3d;
+      --muted: #5c6d89;
+      --line: #d6e3f5;
+      --accent: #1668e3;
+      --ok: #0f9a68;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Manrope, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(22, 104, 227, 0.1), transparent 35%),
+        radial-gradient(circle at 100% 10%, rgba(15, 154, 104, 0.08), transparent 35%),
+        var(--bg);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 38px; }
+
+    .top-nav { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .sub { color: var(--muted); margin: 8px 0 16px; }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: 0 8px 22px rgba(22, 104, 227, 0.08);
+    }
+
+    .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .domains { display: grid; gap: 8px; }
+
+    .domain {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      border-radius: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .projects { display: grid; gap: 10px; }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .project h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .project-meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f5f9ff;
+    }
+
+    .final-cta {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(22, 104, 227, 0.08), rgba(15, 154, 104, 0.08));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 880px) {
+      .toolbar { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-nav">
+      <a class="btn" href="/">Home</a>
+      <a class="btn" href="/roadmap">Back to Roadmap</a>
+      <a class="btn" href="/final-stage">Final Evaluation</a>
+    </div>
+
+    <h1>Project Area</h1>
+    <div class="sub">Role-focused projects, current demand signal, domain direction, and tutorial links.</div>
+
+    <div class="toolbar">
+      <input id="roleInput" placeholder="Job role" />
+      <input id="domainInput" placeholder="Filter domain (optional)" />
+      <button class="btn" id="loadBtn">Load</button>
+    </div>
+
+    <section class="stats">
+      <div class="card">
+        <div class="lab">Selected Role</div>
+        <div class="val" id="roleVal">-</div>
+      </div>
+      <div class="card">
+        <div class="lab">Current Demand</div>
+        <div class="val" id="demandVal">-</div>
+      </div>
+      <div class="card">
+        <div class="lab">Suggested Projects</div>
+        <div class="val" id="projectCount">-</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom:10px;">Domain Focus</h2>
+        <div class="domains" id="domains"></div>
+      </article>
+      <article class="card">
+        <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom:10px;">Project Tracks</h2>
+        <div class="projects" id="projects"></div>
+      </article>
+    </section>
+
+    <section class="final-cta">
+      <div>
+        <div style="font-weight:800; font-size:1.05rem;">Ready for the final stage?</div>
+        <div style="color:var(--muted);">Move to mock tests, interview score breakdown, and final readiness rating.</div>
+      </div>
+      <a class="btn" href="/final-stage">Go to Final Evaluation</a>
+    </section>
+  </main>
+
+  <script>
+    const profile = JSON.parse(localStorage.getItem('careerProfile') || 'null');
+    const roleInput = document.getElementById('roleInput');
+    const domainInput = document.getElementById('domainInput');
+
+    if (profile?.role) roleInput.value = profile.role;
+
+    async function loadProjectArea() {
+      const role = roleInput.value.trim() || 'Fullstack Developer';
+      const domain = domainInput.value.trim();
+
+      const res = await fetch(`/projects/area?role=${encodeURIComponent(role)}&domain=${encodeURIComponent(domain)}`);
+      const data = await res.json();
+
+      document.getElementById('roleVal').textContent = data.role;
+      document.getElementById('demandVal').textContent = data.current_demand;
+      document.getElementById('projectCount').textContent = (data.projects || []).length;
+
+      const domains = document.getElementById('domains');
+      domains.innerHTML = '';
+      (data.domain_focus || []).forEach((d) => {
+        const div = document.createElement('div');
+        div.className = 'domain';
+        div.textContent = d;
+        domains.appendChild(div);
+      });
+
+      const projects = document.getElementById('projects');
+      projects.innerHTML = '';
+      (data.projects || []).forEach((p) => {
+        const block = document.createElement('div');
+        block.className = 'project';
+
+        const links = (p.tutorial_links || []).map((l) => `<a href="${l}" target="_blank" rel="noopener">Tutorial</a>`).join('');
+        block.innerHTML = `
+          <h3>${p.title}</h3>
+          <div class="project-meta">Difficulty: ${p.difficulty} | Demand Signal: ${p.demand_signal}</div>
+          <div class="links">${links}</div>
+        `;
+        projects.appendChild(block);
+      });
+    }
+
+    document.getElementById('loadBtn').addEventListener('click', loadProjectArea);
+    loadProjectArea();
+  </script>
+</body>
+</html>
