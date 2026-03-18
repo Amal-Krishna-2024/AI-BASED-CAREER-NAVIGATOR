@@ -6,29 +6,29 @@
   <title>Career Navigation | Profile Setup</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1220;
-      --bg2: #111b33;
-      --panel: rgba(13, 26, 50, 0.75);
-      --text: #e7edf9;
-      --muted: #9bb0d3;
-      --line: rgba(155, 176, 211, 0.2);
-      --accent: #f4b400;
-      --accent2: #42d392;
-      --danger: #ff7a7a;
+      --bg: #06080f;
+      --bg2: #0d1117;
+      --panel: rgba(13, 17, 23, 0.8);
+      --text: #f1f5f9;
+      --muted: #9eb0ca;
+      --line: rgba(148, 163, 184, 0.2);
+      --accent: #f97316;
+      --accent2: #22d3ee;
+      --danger: #fda4af;
       --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Manrope, sans-serif;
+      font-family: Inter, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 0% 0%, rgba(66, 211, 146, 0.14), transparent 40%),
-        radial-gradient(circle at 100% 20%, rgba(244, 180, 0, 0.12), transparent 35%),
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.15), transparent 40%),
+        radial-gradient(circle at 100% 20%, rgba(249, 115, 22, 0.15), transparent 35%),
         linear-gradient(140deg, var(--bg), var(--bg2));
       min-height: 100vh;
       display: grid;
@@ -63,7 +63,7 @@
     }
 
     h1 {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Fraunces", serif;
       font-size: clamp(2rem, 3vw, 2.6rem);
       line-height: 1.1;
       margin-bottom: 12px;
@@ -84,9 +84,9 @@
     .chip {
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(66, 211, 146, 0.12);
-      color: #bcf1db;
-      border: 1px solid rgba(66, 211, 146, 0.22);
+      background: rgba(34, 211, 238, 0.12);
+      color: #d5f8ff;
+      border: 1px solid rgba(34, 211, 238, 0.26);
       font-size: 12px;
       font-weight: 600;
     }
@@ -117,8 +117,8 @@
 
     .mini-btn {
       border: 1px solid var(--line);
-      background: rgba(66, 211, 146, 0.15);
-      color: #e6fff3;
+      background: rgba(34, 211, 238, 0.15);
+      color: #e7f9ff;
       border-radius: 10px;
       padding: 10px 12px;
       cursor: pointer;
@@ -134,16 +134,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      background: rgba(12, 20, 40, 0.45);
+      background: rgba(13, 17, 23, 0.75);
     }
 
     .token {
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(66, 211, 146, 0.22);
-      color: #d7ffee;
+      background: rgba(34, 211, 238, 0.2);
+      color: #d9f7ff;
       font-size: 12px;
-      border: 1px solid rgba(66, 211, 146, 0.35);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       display: inline-flex;
       gap: 6px;
       align-items: center;
@@ -156,7 +156,7 @@
 
     .company-meta {
       margin-top: 10px;
-      color: #dce9ff;
+      color: #d8e2f1;
       font-size: 12px;
       line-height: 1.5;
     }
@@ -165,7 +165,7 @@
       margin-top: 6px;
       border: 1px solid var(--line);
       border-radius: 10px;
-      background: rgba(12, 20, 40, 0.4);
+      background: rgba(13, 17, 23, 0.72);
       padding: 8px;
       max-height: 150px;
       overflow-y: auto;
@@ -177,7 +177,7 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      color: #dfe9ff;
+      color: #d8e2f1;
       font-size: 12px;
       padding: 6px 8px;
       border-radius: 8px;
@@ -187,11 +187,11 @@
 
     .company-item:hover {
       border-color: var(--line);
-      background: rgba(66, 211, 146, 0.08);
+      background: rgba(34, 211, 238, 0.1);
     }
 
     .company-item .links a {
-      color: #8ecbff;
+      color: var(--accent2);
       margin-left: 8px;
       text-decoration: none;
       font-size: 11px;
@@ -217,7 +217,7 @@
       padding: 12px 13px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(12, 20, 40, 0.7);
+      background: rgba(13, 17, 23, 0.78);
       color: var(--text);
       outline: none;
       font-size: 14px;
@@ -238,7 +238,7 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 14px;
-      background: rgba(8, 14, 29, 0.5);
+      background: rgba(13, 17, 23, 0.68);
     }
 
     .auth-title {
@@ -252,7 +252,7 @@
 
     .auth-status {
       font-size: 12px;
-      color: #bcf1db;
+      color: #c8f4ff;
       min-height: 16px;
       margin-top: 8px;
     }
@@ -264,8 +264,9 @@
       padding: 13px;
       cursor: pointer;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), #f7d14e);
-      color: #17202f;
+      font-family: Inter, sans-serif;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
     }
 
     .err { margin-top: 10px; color: var(--danger); font-size: 13px; min-height: 18px; }

@@ -6,72 +6,193 @@
   <title>Career Navigation | Roadmap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f9ff;
-      --panel: #ffffff;
-      --text: #1f2a3d;
-      --muted: #58667f;
-      --line: #d7e1f2;
-      --accent: #1368e8;
-      --ok: #0d9c6c;
-      --warm: #f2f8ff;
+      --bg: #06080f;
+      --panel: rgba(13, 17, 23, 0.8);
+      --panel-strong: rgba(20, 27, 40, 0.92);
+      --text: #f1f5f9;
+      --muted: #9eb0ca;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #f97316;
+      --accent2: #22d3ee;
+      --ok: #34d399;
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Manrope, sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(19, 104, 232, 0.08), transparent 40%),
-        radial-gradient(circle at 100% 20%, rgba(13, 156, 108, 0.06), transparent 35%),
-        var(--bg);
+      font-family: Inter, sans-serif;
       color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(249, 115, 22, 0.18), transparent 38%),
+        var(--bg);
     }
 
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
-
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
-    .sub { color: var(--muted); margin-bottom: 20px; font-weight: 600; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 22px 20px 42px; }
 
     .top-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .nav-btn {
+    .nav-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .nav-btn,
+    button {
+      border: none;
       text-decoration: none;
-      color: #fff;
-      background: var(--accent);
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: Inter, sans-serif;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.16), transparent 45%),
+        linear-gradient(135deg, rgba(8, 14, 26, 0.92), rgba(12, 25, 40, 0.92));
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Fraunces, serif;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .sub { color: var(--muted); font-weight: 600; }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: rgba(13, 17, 23, 0.72);
+      color: var(--text);
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .stat, .panel {
-      background: var(--panel);
+    .card,
+    .panel {
       border: 1px solid var(--line);
       border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(7px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.32);
       padding: 14px;
-      box-shadow: 0 10px 28px rgba(19, 104, 232, 0.08);
     }
 
-    .val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
-    .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .val { font-size: 1.45rem; font-weight: 800; color: var(--accent2); }
+    .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tab-btn {
+      border-radius: 999px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(13, 17, 23, 0.72);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.14);
+      color: #d8f8ff;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(13, 17, 23, 0.72);
+      color: var(--text);
+      padding: 8px 10px;
+      font: inherit;
+      min-width: 130px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--panel);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(13, 17, 23, 0.85);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.25s ease;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .grid {
       display: grid;
@@ -83,35 +204,67 @@
     .timeline { display: grid; gap: 10px; }
 
     .step {
-      border-left: 4px solid var(--accent);
+      border-left: 4px solid var(--accent2);
       padding: 10px 12px;
       border-radius: 8px;
-      background: var(--warm);
+      background: rgba(13, 17, 23, 0.64);
       border: 1px solid var(--line);
     }
 
     .step .phase { font-weight: 800; }
     .step .months { color: var(--ok); font-weight: 700; font-size: 13px; }
-    .step p { color: var(--muted); margin-top: 6px; }
+    .step p { color: #d8e2f1; margin-top: 6px; }
 
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 10px; }
+    h2 {
+      font-family: Fraunces, serif;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
 
-    ul { margin-left: 18px; display: grid; gap: 7px; color: var(--muted); }
-    a { color: #1758c1; text-decoration: none; }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: rgba(13, 17, 23, 0.64);
+    }
+
+    .check-item input {
+      margin-top: 2px;
+      accent-color: var(--accent2);
+    }
+
+    .check-item.done span {
+      color: #9eb0ca;
+      text-decoration: line-through;
+    }
+
+    ul { margin-left: 18px; display: grid; gap: 7px; color: #d8e2f1; }
+    a { color: var(--accent2); text-decoration: none; }
 
     .jobs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
-    .jobbox { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .jobbox { background: rgba(13, 17, 23, 0.64); border: 1px solid var(--line); border-radius: 10px; padding: 10px; color: var(--text); }
 
     .company-openings {
       margin-top: 10px;
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 8px;
-      max-height: 180px;
+      max-height: 230px;
       overflow-y: auto;
       display: grid;
       gap: 7px;
-      background: var(--warm);
+      background: rgba(13, 17, 23, 0.64);
     }
 
     .company-row {
@@ -119,7 +272,7 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 13px;
-      color: var(--muted);
+      color: #d9e4f5;
       padding: 6px;
       border-radius: 8px;
       border: 1px solid transparent;
@@ -127,26 +280,33 @@
 
     .company-row:hover {
       border-color: var(--line);
-      background: #fff;
+      background: var(--panel-strong);
     }
 
     .company-row a {
-      color: #1368e8;
+      color: var(--accent2);
       font-size: 11px;
       margin-left: 8px;
       text-decoration: none;
     }
 
+    .history-list {
+      margin-left: 18px;
+      color: #d8e2f1;
+      display: grid;
+      gap: 8px;
+    }
+
     .chat {
-      margin-top: 14px;
+      margin-top: 0;
       display: grid;
       gap: 10px;
-      background: linear-gradient(135deg, #0b1f3a, #102d52);
-      border-color: rgba(148, 195, 255, 0.35);
+      background: linear-gradient(135deg, rgba(8, 14, 26, 0.94), rgba(13, 28, 44, 0.95));
+      border-color: rgba(34, 211, 238, 0.3);
     }
 
     .chat h2 {
-      color: #eaf3ff;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -156,27 +316,20 @@
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(43, 133, 255, 0.25);
-      border: 1px solid rgba(148, 195, 255, 0.35);
-      color: #d4e8ff;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #c8f4ff;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
-    .history-list {
-      margin-left: 18px;
-      color: var(--muted);
-      display: grid;
-      gap: 8px;
-    }
-
     .chat-log {
-      background: #fff;
+      background: rgba(13, 17, 23, 0.8);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 10px;
-      min-height: 110px;
-      color: var(--muted);
+      min-height: 130px;
+      color: #d8e2f1;
       display: grid;
       gap: 8px;
     }
@@ -192,41 +345,33 @@
 
     .chat-line.user {
       justify-self: end;
-      background: #1368e8;
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
     }
 
     .chat-line.bot {
       justify-self: start;
-      background: #edf4ff;
-      color: #2f4566;
+      background: rgba(34, 211, 238, 0.14);
+      color: #e7f9ff;
     }
 
-    .chat-meta {
-      font-size: 12px;
-      color: #c8defa;
-    }
+    .chat-meta { font-size: 12px; color: #b5c8e6; }
 
     .chat-input { display: flex; gap: 8px; }
     .chat-input input {
       flex: 1;
-      border: 1px solid rgba(148, 195, 255, 0.35);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 11px;
       font: inherit;
-      background: #f7fbff;
-    }
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-weight: 800;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
+      color: var(--text);
+      background: rgba(13, 17, 23, 0.72);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .controls { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
       .jobs { grid-template-columns: 1fr; }
     }
@@ -235,75 +380,134 @@
 <body>
   <main class="wrap">
     <div class="top-nav">
-      <a class="nav-btn" href="/">Home</a>
-      <a class="nav-btn" href="/profile">Back to Profile Input</a>
-      <a class="nav-btn" href="/projects">Project Area</a>
+      <div class="nav-group">
+        <a class="nav-btn" href="/">Home</a>
+        <a class="nav-btn" href="/profile">Back to Profile Input</a>
+        <a class="nav-btn" href="/projects">Project Area</a>
+      </div>
       <a class="nav-btn" href="/final-stage">Final Stage</a>
     </div>
-    <h1>Career Roadmap Map</h1>
-    <div class="sub" id="sub">Preparing your roadmap...</div>
+
+    <section class="hero">
+      <div>
+        <h1>Career Roadmap</h1>
+        <div class="sub" id="sub">Preparing your roadmap...</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-ghost" id="jumpJobsBtn" type="button">Jump to Jobs</button>
+        <button class="btn-ghost" id="jumpChatBtn" type="button">Open AI Chat</button>
+      </div>
+    </section>
 
     <section class="stats">
-      <div class="stat">
+      <div class="card">
         <div class="val" id="quizScore">--</div>
         <div class="lab">MCQ Score</div>
       </div>
-      <div class="stat">
+      <div class="card">
         <div class="val" id="quizLevel">--</div>
         <div class="lab">Core Level</div>
       </div>
-      <div class="stat">
+      <div class="card">
         <div class="val" id="timeline">--</div>
         <div class="lab">Timeline (Months)</div>
       </div>
-      <div class="stat">
+      <div class="card">
         <div class="val" id="readiness">--</div>
         <div class="lab">Readiness Score</div>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="panel">
-        <h2>Roadmap Phases</h2>
-        <div class="timeline" id="timelineList"></div>
-        <h2 style="margin-top:14px">Milestones</h2>
-        <ul id="milestones"></ul>
-      </article>
-
-      <article class="panel">
-        <h2>Company Requirement and Resources</h2>
-        <div><strong>Must-have Skills</strong></div>
-        <ul id="skills"></ul>
-        <div style="margin-top:10px"><strong>Must-have Tools</strong></div>
-        <ul id="tools"></ul>
-        <div style="margin-top:10px"><strong>Learning Sources</strong></div>
-        <ul id="resources"></ul>
-      </article>
-    </section>
-
-    <section class="panel" style="margin-top: 14px;">
-      <h2>Live Job Availability</h2>
-      <div class="jobs" id="jobs"></div>
-      <div style="margin-top: 10px; font-weight: 700;">Top Companies with Estimated Openings</div>
-      <div class="company-openings" id="companyOpeningsList"></div>
-      <div style="color: var(--muted); margin-top: 8px; font-size: 13px;">Best-effort realtime estimate from public pages.</div>
-    </section>
-
-    <section class="panel" style="margin-top: 14px;">
-      <h2>Your Previous Sessions</h2>
-      <ul class="history-list" id="historyList">
-        <li>Login or register on profile page to store and view sessions.</li>
-      </ul>
-    </section>
-
-    <section class="panel chat">
-      <h2>AI Career Chat <span class="bot-badge">CareerGPT</span></h2>
-      <div class="chat-log" id="chatLog"></div>
-      <div class="chat-meta" id="chatMeta">Mode: Professional Guidance</div>
-      <div class="chat-input">
-        <input id="chatInput" placeholder="Ask your next career question..." />
-        <button id="sendBtn">Send</button>
+    <section class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="roadmap" type="button">Roadmap</button>
+        <button class="tab-btn" data-tab="resources" type="button">Resources</button>
+        <button class="tab-btn" data-tab="jobs" type="button">Jobs</button>
+        <button class="tab-btn" data-tab="history" type="button">Sessions</button>
+        <button class="tab-btn" data-tab="chat" type="button">AI Chat</button>
       </div>
+      <div class="filter-row">
+        <label for="phaseFilter">Phase Filter</label>
+        <select id="phaseFilter">
+          <option value="all">All phases</option>
+          <option value="3">Up to 3 months</option>
+          <option value="6">Up to 6 months</option>
+          <option value="12">Up to 12 months</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-meta">
+        <span>Milestone completion</span>
+        <strong id="progressLabel">0% completed</strong>
+      </div>
+      <div class="bar"><span id="progressBar"></span></div>
+    </section>
+
+    <section class="tab-panel active" data-panel="roadmap">
+      <div class="grid">
+        <article class="panel">
+          <h2>Roadmap Phases</h2>
+          <div class="timeline" id="timelineList"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Milestones Checklist</h2>
+          <ul class="check-list" id="milestones"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="resources">
+      <div class="grid">
+        <article class="panel">
+          <h2>Company Requirement</h2>
+          <div><strong>Must-have Skills</strong></div>
+          <ul id="skills"></ul>
+          <div style="margin-top:10px"><strong>Must-have Tools</strong></div>
+          <ul id="tools"></ul>
+        </article>
+
+        <article class="panel">
+          <h2>Learning Sources</h2>
+          <ul id="resources"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="jobs" id="jobsPanel">
+      <article class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <h2 style="margin-bottom:0;">Live Job Availability</h2>
+          <button type="button" id="refreshJobsBtn">Refresh Jobs</button>
+        </div>
+        <div class="jobs" id="jobs"></div>
+        <div style="margin-top: 10px; font-weight: 700;">Top Companies with Estimated Openings</div>
+        <div class="company-openings" id="companyOpeningsList"></div>
+        <div style="color: var(--muted); margin-top: 8px; font-size: 13px;">Best-effort realtime estimate from public pages.</div>
+      </article>
+    </section>
+
+    <section class="tab-panel" data-panel="history">
+      <article class="panel">
+        <h2>Your Previous Sessions</h2>
+        <ul class="history-list" id="historyList">
+          <li>Login or register on profile page to store and view sessions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="tab-panel" data-panel="chat" id="chatPanel">
+      <section class="panel chat">
+        <h2>AI Career Chat <span class="bot-badge">CareerGPT</span></h2>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chat-meta" id="chatMeta">Mode: Professional Guidance</div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Ask your next career question..." />
+          <button id="sendBtn" type="button">Send</button>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -321,6 +525,71 @@
 
     let roadmapData = null;
     let prepData = null;
+    let phaseData = [];
+
+    const completionKey = `roadmapMilestones:${profile.role}:${profile.company}`;
+    const completedMilestones = new Set(JSON.parse(localStorage.getItem(completionKey) || '[]'));
+
+    function saveCompletedMilestones() {
+      localStorage.setItem(completionKey, JSON.stringify(Array.from(completedMilestones)));
+    }
+
+    function updateMilestoneProgress(totalCount) {
+      const total = Math.max(1, totalCount);
+      const percent = Math.round((completedMilestones.size / total) * 100);
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('progressLabel').textContent = `${percent}% completed`;
+    }
+
+    function renderMilestones(items) {
+      const ms = document.getElementById('milestones');
+      ms.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const id = `${idx}:${item}`;
+        const checked = completedMilestones.has(id);
+
+        const li = document.createElement('li');
+        li.className = `check-item ${checked ? 'done' : ''}`;
+        li.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} aria-label="Mark milestone complete" />
+          <span>${item}</span>
+        `;
+
+        li.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) {
+            completedMilestones.add(id);
+            li.classList.add('done');
+          } else {
+            completedMilestones.delete(id);
+            li.classList.remove('done');
+          }
+          saveCompletedMilestones();
+          updateMilestoneProgress(items.length);
+        });
+
+        ms.appendChild(li);
+      });
+
+      updateMilestoneProgress(items.length);
+    }
+
+    function renderTimeline() {
+      const tl = document.getElementById('timelineList');
+      const selected = document.getElementById('phaseFilter').value;
+      tl.innerHTML = '';
+
+      const maxMonths = selected === 'all' ? Number.POSITIVE_INFINITY : Number(selected);
+      const filtered = phaseData.filter((p) => Number(p.months || 0) <= maxMonths);
+      const active = filtered.length > 0 ? filtered : phaseData;
+
+      active.forEach((p) => {
+        const div = document.createElement('div');
+        div.className = 'step';
+        div.innerHTML = `<div class="phase">${p.phase}</div><div class="months">Months: ${p.months}</div><p>${p.goal}</p>`;
+        tl.appendChild(div);
+      });
+    }
 
     async function loadRoadmap() {
       const roadmapResp = await fetch('/roadmap', {
@@ -339,21 +608,9 @@
       roadmapData = roadmap;
 
       document.getElementById('timeline').textContent = roadmap.estimated_timeline_months;
-
-      const tl = document.getElementById('timelineList');
-      roadmap.phases.forEach((p) => {
-        const div = document.createElement('div');
-        div.className = 'step';
-        div.innerHTML = `<div class="phase">${p.phase}</div><div class="months">Months: ${p.months}</div><p>${p.goal}</p>`;
-        tl.appendChild(div);
-      });
-
-      const ms = document.getElementById('milestones');
-      roadmap.milestones.forEach((m) => {
-        const li = document.createElement('li');
-        li.textContent = m;
-        ms.appendChild(li);
-      });
+      phaseData = roadmap.phases || [];
+      renderTimeline();
+      renderMilestones(roadmap.milestones || []);
     }
 
     async function loadPrep() {
@@ -369,16 +626,19 @@
       localStorage.setItem('lastReadiness', String(data.readiness_score));
 
       const sk = document.getElementById('skills');
+      sk.innerHTML = '';
       data.must_have_skills.forEach((s) => {
         const li = document.createElement('li'); li.textContent = s; sk.appendChild(li);
       });
 
       const tl = document.getElementById('tools');
+      tl.innerHTML = '';
       data.must_have_tools.forEach((t) => {
         const li = document.createElement('li'); li.textContent = t; tl.appendChild(li);
       });
 
       const rs = document.getElementById('resources');
+      rs.innerHTML = '';
       data.resources.forEach((r) => {
         const li = document.createElement('li');
         li.innerHTML = `<a href="${r.url}" target="_blank" rel="noopener">${r.title}</a> (${r.type})`;
@@ -390,6 +650,8 @@
       const resp = await fetch(`/jobs/live?role=${encodeURIComponent(profile.role)}&location=${encodeURIComponent('India')}`);
       const data = await resp.json();
       const jobsNode = document.getElementById('jobs');
+      jobsNode.innerHTML = '';
+
       ['linkedin', 'naukri', 'google'].forEach((src) => {
         const box = document.createElement('div');
         box.className = 'jobbox';
@@ -457,8 +719,31 @@
       });
     }
 
+    function setupTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+
+          tabButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          tabPanels.forEach((p) => {
+            if (p.dataset.panel === target) {
+              p.classList.add('active');
+            } else {
+              p.classList.remove('active');
+            }
+          });
+        });
+      });
+    }
+
     const chatLog = document.getElementById('chatLog');
     const chatHistory = [];
+
     function appendChatLine(text, kind) {
       const line = document.createElement('div');
       line.className = `chat-line ${kind}`;
@@ -493,6 +778,7 @@
           chat_history: chatHistory
         })
       });
+
       const data = await resp.json();
       appendChatLine(data.reply, 'bot');
       document.getElementById('chatMeta').textContent = `Mode: ${data.provider === 'llm' ? 'Professional LLM' : 'Professional Fallback'}`;
@@ -502,6 +788,21 @@
     document.getElementById('chatInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') sendChat();
     });
+
+    document.getElementById('refreshJobsBtn').addEventListener('click', loadJobs);
+    document.getElementById('phaseFilter').addEventListener('change', renderTimeline);
+
+    document.getElementById('jumpJobsBtn').addEventListener('click', () => {
+      document.querySelector('[data-tab="jobs"]').click();
+      document.getElementById('jobsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('jumpChatBtn').addEventListener('click', () => {
+      document.querySelector('[data-tab="chat"]').click();
+      document.getElementById('chatPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    setupTabs();
 
     Promise.all([loadRoadmap(), loadPrep(), loadJobs()]).then(async () => {
       await saveSessionIfLoggedIn();

@@ -6,29 +6,32 @@
   <title>Career Navigation | Final Evaluation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fbff;
-      --panel: #ffffff;
-      --text: #202c40;
-      --muted: #5b6b85;
-      --line: #d9e5f6;
-      --accent: #1769e5;
-      --ok: #119c6b;
-      --warn: #e08a00;
+      --bg: #06080f;
+      --bg-soft: #0d1117;
+      --panel: rgba(13, 17, 23, 0.8);
+      --text: #f1f5f9;
+      --muted: #9eb0ca;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #f97316;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --warn: #f59e0b;
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Manrope, sans-serif;
+      font-family: Inter, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 0% 0%, rgba(23, 105, 229, 0.1), transparent 30%),
-        radial-gradient(circle at 100% 20%, rgba(17, 156, 107, 0.08), transparent 30%),
+        radial-gradient(circle at 10% 0%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 20%, rgba(249, 115, 22, 0.18), transparent 36%),
         var(--bg);
+      min-height: 100vh;
     }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 38px; }
@@ -36,8 +39,8 @@
     .top-nav { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .btn {
       text-decoration: none;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
       border-radius: 9px;
       padding: 9px 12px;
       font-size: 13px;
@@ -46,7 +49,7 @@
       cursor: pointer;
     }
 
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.4px; }
     .sub { color: var(--muted); margin: 8px 0 16px; }
 
     .stats {
@@ -61,11 +64,12 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 13px;
-      box-shadow: 0 8px 22px rgba(23, 105, 229, 0.08);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(6px);
     }
 
     .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
-    .val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--accent); }
+    .val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--accent2); }
 
     .grid {
       display: grid;
@@ -74,8 +78,8 @@
       margin-top: 8px;
     }
 
-    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 10px; }
-    ul { margin-left: 18px; color: var(--muted); display: grid; gap: 7px; }
+    h2 { font-family: 'Fraunces', serif; font-size: 1.2rem; margin-bottom: 10px; letter-spacing: -0.2px; }
+    ul { margin-left: 18px; color: #d8e2f1; display: grid; gap: 7px; }
 
     .rubric-row {
       display: grid;
@@ -88,14 +92,14 @@
     .bar {
       height: 10px;
       border-radius: 999px;
-      background: #edf3ff;
+      background: rgba(13, 17, 23, 0.78);
       overflow: hidden;
     }
 
     .bar > span {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), #48a0ff);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
     }
 
     .final-note {
@@ -103,8 +107,8 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
-      background: #f4faff;
-      color: #385478;
+      background: rgba(34, 211, 238, 0.1);
+      color: #d7f6ff;
       font-weight: 600;
     }
 

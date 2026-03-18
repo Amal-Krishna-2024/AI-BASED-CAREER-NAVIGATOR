@@ -6,26 +6,28 @@
   <title>Career Navigation | Adaptive Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f8ff;
-      --text: #11213a;
-      --muted: #4d607f;
-      --line: #d5dfef;
-      --panel: #ffffff;
-      --accent: #0f7bff;
-      --accent2: #0ea47a;
+      --bg: #06080f;
+      --bg-soft: #0d1117;
+      --accent: #f97316;
+      --accent2: #22d3ee;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --line: rgba(148, 163, 184, 0.16);
+      --panel: rgba(13, 17, 23, 0.78);
+      --panel-strong: rgba(20, 27, 40, 0.9);
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Manrope, sans-serif; color: var(--text); background: var(--bg); }
+    body { font-family: Inter, sans-serif; color: var(--text); background: var(--bg); min-height: 100vh; }
 
     body {
       background:
-        radial-gradient(circle at 0% 0%, rgba(15, 123, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 100% 20%, rgba(14, 164, 122, 0.08), transparent 35%),
+        radial-gradient(circle at 8% 0%, rgba(34, 211, 238, 0.16), transparent 38%),
+        radial-gradient(circle at 92% 16%, rgba(249, 115, 22, 0.18), transparent 36%),
         var(--bg);
     }
 
@@ -35,8 +37,8 @@
 
     .nav-btn {
       text-decoration: none;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
       border-radius: 9px;
       padding: 8px 12px;
       font-size: 13px;
@@ -52,7 +54,7 @@
       flex-wrap: wrap;
     }
 
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.4px; }
     .meta { color: var(--muted); font-weight: 600; }
 
     .level-strip {
@@ -65,14 +67,14 @@
     .level {
       padding: 10px;
       border-radius: 12px;
-      background: #fff;
+      background: var(--panel);
       border: 1px solid var(--line);
       text-align: center;
       font-weight: 700;
-      color: #234;
+      color: var(--muted);
     }
 
-    .focus { border-color: var(--accent2); color: #0c7d5d; }
+    .focus { border-color: rgba(34, 211, 238, 0.5); color: var(--accent2); background: rgba(34, 211, 238, 0.08); }
 
     .card {
       background: var(--panel);
@@ -80,9 +82,10 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.32);
     }
 
-    .q { font-weight: 700; margin-bottom: 10px; }
+    .q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
     .options { display: grid; gap: 8px; }
 
     label.option {
@@ -93,6 +96,18 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       cursor: pointer;
+      background: rgba(13, 17, 23, 0.56);
+      color: var(--text);
+      transition: 0.2s ease;
+    }
+
+    label.option:hover {
+      border-color: rgba(34, 211, 238, 0.38);
+      background: var(--panel-strong);
+    }
+
+    label.option input {
+      accent-color: var(--accent2);
     }
 
     .actions {
@@ -108,12 +123,13 @@
       border-radius: 10px;
       font-weight: 800;
       cursor: pointer;
+      font-family: Inter, sans-serif;
     }
 
-    .primary { background: var(--accent); color: #fff; }
-    .ghost { background: #fff; border: 1px solid var(--line); color: #123; }
+    .primary { background: linear-gradient(135deg, var(--accent), #fb923c); color: #06080f; }
+    .ghost { background: var(--panel); border: 1px solid var(--line); color: var(--text); }
 
-    .msg { color: #b42318; margin-top: 8px; min-height: 20px; }
+    .msg { color: #fda4af; margin-top: 8px; min-height: 20px; font-weight: 600; }
   </style>
 </head>
 <body>

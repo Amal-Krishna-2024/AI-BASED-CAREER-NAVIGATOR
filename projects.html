@@ -6,15 +6,16 @@
   <title>Career Navigation | Project Area</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7fbff;
-      --panel: #ffffff;
-      --text: #1f2a3d;
-      --muted: #5c6d89;
-      --line: #d6e3f5;
-      --accent: #1668e3;
+      --bg: #06080f;
+      --panel: rgba(13, 17, 23, 0.8);
+      --text: #f1f5f9;
+      --muted: #9eb0ca;
+      --line: rgba(148, 163, 184, 0.16);
+      --accent: #f97316;
+      --accent2: #22d3ee;
       --ok: #0f9a68;
       --radius: 14px;
     }
@@ -22,12 +23,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Manrope, sans-serif;
+      font-family: Inter, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 0% 0%, rgba(22, 104, 227, 0.1), transparent 35%),
-        radial-gradient(circle at 100% 10%, rgba(15, 154, 104, 0.08), transparent 35%),
+        radial-gradient(circle at 10% 0%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(249, 115, 22, 0.18), transparent 36%),
         var(--bg);
+      min-height: 100vh;
     }
 
     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 38px; }
@@ -35,8 +37,8 @@
     .top-nav { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .btn {
       text-decoration: none;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #06080f;
       border-radius: 9px;
       padding: 9px 12px;
       font-size: 13px;
@@ -45,7 +47,7 @@
       cursor: pointer;
     }
 
-    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.4px; }
     .sub { color: var(--muted); margin: 8px 0 16px; }
 
     .toolbar {
@@ -62,7 +64,7 @@
       border-radius: 10px;
       font: inherit;
       color: var(--text);
-      background: #fff;
+      background: rgba(13, 17, 23, 0.72);
     }
 
     .stats {
@@ -77,11 +79,12 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 13px;
-      box-shadow: 0 8px 22px rgba(22, 104, 227, 0.08);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(6px);
     }
 
     .lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
-    .val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--accent); }
+    .val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--accent2); }
 
     .grid {
       display: grid;
@@ -95,9 +98,9 @@
     .domain {
       padding: 9px 10px;
       border: 1px solid var(--line);
-      background: #f8fbff;
+      background: rgba(13, 17, 23, 0.68);
       border-radius: 10px;
-      color: var(--muted);
+      color: #d8e2f1;
       font-weight: 600;
     }
 
@@ -107,7 +110,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
-      background: #fff;
+      background: rgba(13, 17, 23, 0.68);
     }
 
     .project h3 { font-size: 1.05rem; margin-bottom: 4px; }
@@ -116,13 +119,13 @@
     .links { display: flex; flex-wrap: wrap; gap: 8px; }
     .links a {
       text-decoration: none;
-      color: var(--accent);
+      color: var(--accent2);
       border: 1px solid var(--line);
       padding: 6px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: #f5f9ff;
+      background: rgba(34, 211, 238, 0.12);
     }
 
     .final-cta {
@@ -130,7 +133,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 14px;
-      background: linear-gradient(135deg, rgba(22, 104, 227, 0.08), rgba(15, 154, 104, 0.08));
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.13), rgba(249, 115, 22, 0.13));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -178,11 +181,11 @@
 
     <section class="grid">
       <article class="card">
-        <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom:10px;">Domain Focus</h2>
+        <h2 style="font-family: 'Fraunces', serif; margin-bottom:10px;">Domain Focus</h2>
         <div class="domains" id="domains"></div>
       </article>
       <article class="card">
-        <h2 style="font-family: 'Space Grotesk', sans-serif; margin-bottom:10px;">Project Tracks</h2>
+        <h2 style="font-family: 'Fraunces', serif; margin-bottom:10px;">Project Tracks</h2>
         <div class="projects" id="projects"></div>
       </article>
     </section>
